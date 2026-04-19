@@ -1,0 +1,35 @@
+services:
+  metro-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: metro-app
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      - MONGO_URI=mongodb://mongo:27017
+      - DB_NAME=metro_db
+      - PORT=8080
+    depends_on:
+      - mongo
+    networks:
+      - go-networks
+
+  mongo:
+    image: mongo:7
+    container_name: metro-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    restart: always
+    networks:
+      - go-networks
+
+volumes:
+  mongo_data:
+
+networks:
+  go-networks:
+    driver: bridge
